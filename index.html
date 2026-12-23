@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孙运毫 · 数学主页</title>
+  <meta name="description" content="孙运毫，数学博士生，研究方向为动机理论，动机同伦理论。" />
+
+  <!-- LaTeX 公式渲染（MathJax，走公共 CDN；不需要可删除这两行） -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async src="https://fastly.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --side-bg: #f7f7f3;
+      --ink: #1f2328;
+      --muted: #57606a;
+      --line: #e4e4df;
+      --accent: #14366b;
+      --accent-soft: #eef2f9;
+      --link: #14366b;
+      --maxw: 1080px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia,
+        "Songti SC", "STSong", "SimSun", serif;
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(20,54,107,.25); transition: border-color .15s; }
+    a:hover { border-bottom-color: var(--accent); }
+    h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+    /* ===== 顶部导航 ===== */
+    header.site-nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-name { font-weight: 700; font-size: 1.05rem; border-bottom: 0; }
+    .nav-name:hover { border-bottom: 0; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    nav.menu { display: flex; gap: 26px; }
+    nav.menu a {
+      color: var(--muted); font-size: .92rem; border-bottom: 0;
+      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: .3px;
+    }
+    nav.menu a:hover { color: var(--accent); }
+
+    /* 语言切换 */
+    .lang-switch {
+      display: flex; align-items: center; gap: 2px;
+      border: 1px solid var(--line); border-radius: 7px; padding: 2px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; cursor: pointer;
+      color: var(--muted); font-size: .8rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 5px; line-height: 1.4;
+      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
+
+    .nav-toggle { display: none; background: none; border: 0; font-size: 1.5rem; color: var(--ink); cursor: pointer; }
+
+    /* ===== 主体两栏 ===== */
+    .layout {
+      display: grid; grid-template-columns: 270px 1fr; gap: 56px;
+      padding: 56px 28px 80px; max-width: var(--maxw); margin: 0 auto;
+    }
+
+    aside.profile { position: sticky; top: 84px; align-self: start; }
+    .photo {
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      background: var(--accent-soft); border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 4.5rem; color: var(--accent);
+      margin-bottom: 22px;
+    }
+    .side-name { font-size: 1.5rem; margin-bottom: 4px; }
+    .side-title { color: var(--muted); font-size: .95rem; margin-bottom: 2px; }
+    .side-affil { color: var(--muted); font-size: .92rem; margin-bottom: 20px; }
+
+    .side-links { list-style: none; border-top: 1px solid var(--line); }
+    .side-links li { border-bottom: 1px solid var(--line); }
+    .side-links a {
+      display: flex; align-items: center; gap: 10px; padding: 11px 2px;
+      font-size: .94rem; border-bottom: 0;
+      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .side-links a:hover { color: var(--accent); }
+    .side-links .dot { color: var(--accent); width: 18px; text-align: center; }
+
+    main section { margin-bottom: 52px; scroll-margin-top: 80px; }
+    main h2 {
+      font-size: 1.45rem; padding-bottom: 10px; margin-bottom: 22px;
+      border-bottom: 2px solid var(--accent); display: inline-block;
+    }
+    main p { margin-bottom: 14px; color: #2b3036; }
+    .lead { font-size: 1.06rem; }
+
+    .research-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .research-tags span {
+      background: var(--accent-soft); color: var(--accent);
+      padding: 6px 14px; border-radius: 4px; font-size: .88rem;
+      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .formula {
+      background: var(--side-bg); border-left: 3px solid var(--accent);
+      padding: 18px 22px; border-radius: 0 8px 8px 0; margin: 20px 0 6px;
+      overflow-x: auto;
+    }
+    .formula .cap { color: var(--muted); font-size: .85rem; margin-top: 8px; font-family: -apple-system, "PingFang SC", sans-serif; }
+
+    ul.news { list-style: none; }
+    ul.news li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+    ul.news .date { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .92rem; padding-top: 2px; }
+
+    .paper { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .paper:last-child { border-bottom: 0; }
+    .paper .p-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+    .paper .p-authors { color: #333; font-size: .96rem; }
+    .paper .p-venue { color: var(--muted); font-style: italic; font-size: .94rem; margin: 2px 0 8px; }
+    .paper .p-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .86rem;
+      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .paper .p-links a { border-bottom: 0; color: var(--accent); font-weight: 600; }
+    .paper details { margin-top: 10px; }
+    .paper summary {
+      cursor: pointer; font-size: .84rem; color: var(--muted);
+      font-family: -apple-system, "PingFang SC", sans-serif; user-select: none;
+    }
+    .paper pre {
+      margin-top: 10px; background: var(--side-bg); border: 1px solid var(--line);
+      border-radius: 8px; padding: 14px; font-size: .82rem; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #333;
+      white-space: pre;
+    }
+    .badge {
+      display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .5px;
+      background: var(--accent); color: #fff; border-radius: 3px; padding: 2px 7px;
+      vertical-align: middle; margin-left: 8px;
+      font-family: -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .timeline { list-style: none; }
+    .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+    .timeline .when { color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; padding-top: 2px; }
+    .timeline .what strong { display: block; }
+    .timeline .what span { color: var(--muted); font-size: .94rem; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .two-col h3 { font-size: 1.05rem; margin-bottom: 10px; color: var(--accent); }
+    .two-col ul { padding-left: 20px; color: #2b3036; }
+    .two-col li { margin-bottom: 8px; }
+
+    .btn-cv {
+      display: inline-block; margin-top: 6px; padding: 10px 22px;
+      background: var(--accent); color: #fff !important; border-radius: 6px;
+      font-family: -apple-system, "PingFang SC", sans-serif; font-size: .92rem;
+      border-bottom: 0 !important;
+    }
+    .btn-cv:hover { background: #0e2a55; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px; text-align: center;
+      color: var(--muted); font-size: .86rem;
+      font-family: -apple-system, "PingFang SC", sans-serif;
+    }
+
+    @media (max-width: 880px) {
+      body { font-size: 16px; }
+      .layout { grid-template-columns: 1fr; gap: 36px; padding-top: 36px; }
+      aside.profile { position: static; text-align: center; }
+      .photo { width: 170px; margin: 0 auto 18px; }
+      .side-links { text-align: left; max-width: 340px; margin: 0 auto; }
+      .two-col { grid-template-columns: 1fr; gap: 24px; }
+      ul.news li, .timeline li { grid-template-columns: 1fr; gap: 2px; }
+      nav.menu {
+        display: none; position: absolute; top: 60px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line);
+        padding: 8px 28px 16px;
+      }
+      nav.menu.open { display: flex; }
+      nav.menu a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .nav-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="nav-name" href="#top" data-i18n="nav_brand">张三 · Zhang San</a>
+      <div class="nav-right">
+        <nav class="menu" id="navMenu">
+          <a href="#about" data-i18n="nav_about">关于</a>
+          <a href="#news" data-i18n="nav_news">动态</a>
+          <a href="#publications" data-i18n="nav_pubs">论文</a>
+          <a href="#education" data-i18n="nav_edu">教育</a>
+          <a href="#teaching" data-i18n="nav_teach">教学</a>
+          <a href="#contact" data-i18n="nav_contact">联系</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" class="active">中</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+
+    <!-- ========== 左栏 ========== -->
+    <aside class="profile">
+      <div class="photo">∑</div>
+
+      <div class="side-name" data-i18n="side_name">孙运毫</div>
+      <div class="side-title" data-i18n="side_title">博士研究生</div>
+      <div class="side-affil" data-i18n-html="side_affil">同济大学 数学科学学院</div>
+
+      <ul class="side-links">
+        <li><a href="mailto:zhangsan@example.edu.cn"><span class="dot">✉</span><span data-i18n="link_email">邮箱</span></a></li>
+        <li><a href="https://scholar.google.com/" target="_blank" rel="noopener"><span class="dot">🎓</span>Google Scholar</a></li>
+        <li><a href="https://orcid.org/" target="_blank" rel="noopener"><span class="dot">🆔</span>ORCID</a></li>
+        <li><a href="https://arxiv.org/" target="_blank" rel="noopener"><span class="dot">📄</span>arXiv</a></li>
+        <li><a href="https://github.com/你的用户名" target="_blank" rel="noopener"><span class="dot">⌨</span>GitHub</a></li>
+        <li><a href="#" target="_blank" rel="noopener"><span class="dot">📑</span><span data-i18n="link_cv">完整 CV (PDF)</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- ========== 右栏 ========== -->
+    <main>
+
+      <section id="about">
+        <h2 data-i18n="h_about">关于我</h2>
+        <p class="lead" data-i18n-html="about_p1"></p>
+        <p data-i18n-html="about_p2"></p>
+
+        <h3 style="font-size:1.05rem; margin:24px 0 4px; color:var(--accent);" data-i18n="research_h">研究兴趣</h3>
+        <div class="research-tags">
+          <span data-i18n="tag1">偏微分方程数值解</span>
+          <span data-i18n="tag2">有限元方法</span>
+          <span data-i18n="tag3">自适应网格加密</span>
+          <span data-i18n="tag4">后验误差估计</span>
+          <span data-i18n="tag5">科学计算</span>
+          <span data-i18n="tag6">反问题</span>
+          <span data-i18n="tag7">数值线性代数</span>
+        </div>
+
+        <div class="formula">
+     \[E^{i,j}_2=H^{i-j}_{\mathcal M}(X,\mathbb Z(-j))\Rightarrow K_{-i-j}(X)\]
+     \[ \begin{align*}
+\operatorname{Ext}^0_{\mathcal M\mathcal M_{\mathbb Z}}(h^i(X)(m),\mathbb Q(1))
+&=\begin{cases}
+0 & \text{if } i \neq 2n,\\
+\mathcal Z^n(X)/\mathcal Z^n_{\text{hom}}(X) \otimes \mathbb Q & \text{if } i = 2n;
+\end{cases}
+\\[4pt]
+\operatorname{Ext}^1_{\mathcal M\mathcal M_{\mathbb Z}}(h^i(X)(m),\mathbb Q(1))
+&= \begin{cases}
+H^{i+1}_{\mathcal M}(X,\mathbb Q(n))_{\mathbb Z} & \text{if } i+1 \neq 2n,\\
+\mathcal Z^n(X)/\mathcal Z^n_{\text{hom}}(X) \otimes \mathbb Q & \text{if } i+1 = 2n.
+\end{cases}
+\end{align*}
+      \]
+\[\begin{align*}
+\operatorname{Ext}^1_{\mathcal M\mathcal M_{\mathbb Q}}(h^i(X)(m),\mathbb Q(1))
+&= \begin{cases}
+H^{i+1}_{\mathcal M}(X,\mathbb Q(n)) & \text{if } i+1 \neq 2n,\\
+\mathcal Z^n(X)/\mathcal Z^n_{\text{hom}}(X) \otimes \mathbb Q & \text{if } i+1 = 2n.
+\end{cases}
+\end{align*}
+\]
+\[\text{ord}_{s=0}L(E,s)=\dim\operatorname{Ext}^1_{\mathcal M\mathcal M_{\mathbb Z}}(E,\mathbb Q(1))-\dim\operatorname{Ext}^0_{\mathcal M\mathcal M_{\mathbb Z}}(E,\mathbb Q(1))
+\]
+          <div class="cap" data-i18n="formula_cap"></div>
+        </div>
+      </section>
+
+      <section id="news">
+        <h2 data-i18n="h_news">近期动态</h2>
+        <ul class="news">
+        
+        </ul>
+      </section>
+
+      <section id="publications">
+        <h2 data-i18n="h_pubs">论文与预印本</h2>
+
+        <article class="paper">
+          <div class="p-title">
+            Numerical motives in the Chow heart and their non-geometric images
+          </span>
+          </div>
+          <div class="p-authors"><strong>Yunhao Sun</div>
+                    <div class="p-links">
+            <a href="#" target="_blank" rel="noopener">[PDF]</a>
+                        <a href="https://github.com/你的用户名" target="_blank" rel="noopener"></a>
+          </div>
+          <details>
+            <summary>摘要（Abstract）</summary>
+Using the Chow $t$-structure on Voevodsky's rational motives over a perfect field $DM(k, \mathbb Q)$, we construct a
+fully faithful additive embedding of numerical motives $NM(k)$ into the Chow heart $DM(k,\mathbb Q)^\heartsuit_c$. We describe its
+compatibility with tensoring by Chow motives and show that, over the complex numbers, every nonzero numerical
+motive has noncompact image. The obstruction is the failure of finite generation of a presheaf of numerically trivial
+correspondences. Over finite fields, assuming the conjectures of Beilinson and Parshin, we identify this embedding
+with the dual classical Chow-motive embedding.
+          </details>
+        </article>
+
+        
+      <section id="education">
+        <h2 data-i18n="h_edu">教育背景</h2>
+        <ul class="timeline">
+          <li>
+            <span class="when" data-i18n="edu1_when">2024 — 至今</span>
+            <div class="what">
+              <strong data-i18n="edu1_degree">理学博士 · 计算数学</strong>
+              <span data-i18n="edu1_school">同济大学 数学科学学院</span>          </li>
+        </ul>
+      </section>
+
+      <section id="teaching">
+        <h2 data-i18n="h_teach">教学与学术服务</h2>
+        
+        <div style="margin-top:28px;">
+          <a class="btn-cv" href="#" target="_blank" rel="noopener" data-i18n="cv_btn">下载完整简历 / CV (PDF)</a>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 data-i18n="h_contact">联系方式</h2>
+        <p data-i18n-html="contact_p1"></p>
+        <p style="color:var(--muted); font-size:.94rem;" data-i18n="contact_p2"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    © <span id="year"></span>
+    <span data-i18n="footer_name">孙运毫</span> ·
+    <span data-i18n="footer_note">最后更新于 2026 年 12 月 · 由 GitHub Pages 托管</span>
+  </footer>
+
+  <!-- ========== 双语文案字典：修改内容时改这里即可 ========== -->
+  <script>
+    const I18N = {
+      zh: {
+        doc_title: "孙运毫 · 数学研究主页",
+        doc_desc: "孙运毫，数学博士生，研究方向为动机理论，动机同伦理论。",
+        nav_brand: "孙运毫 · Yunhao Sun",
+        nav_about: "关于", nav_news: "动态", nav_pubs: "论文",
+        nav_edu: "教育", nav_teach: "教学", nav_contact: "联系",
+
+        side_name: "孙运毫",
+        side_title: "博士研究生",
+        side_affil: "同济大学 数学科学学院",
+        link_email: "邮箱",
+        link_cv: "完整 CV (PDF)",
+
+        h_about: "关于我",
+        about_p1: "你好！我是<strong>孙运毫</strong>，同济大学数学科学学院的博士研究生。我的研究兴趣包括<strong>动机理论</strong>，<strong>动机同伦理论</strong>，<strong>代数 $K$-理论</strong>，<strong>代数几何</strong>以及相关领域，比如 $L$-函数。",
+        about_p2: "目前的工作集中在 Voevodsky 所构造的范畴 $DM(k)$，致力于研究其是否满足所要求的性质。除此之外，也致力于将动机同伦理论应用于经典代数几何。",
+        research_h: "研究兴趣",
+        tag1: "动机理论", tag2: "代数 $K$-理论", tag3: "动机同伦理论",
+        tag4: "动机Galois群", tag5: "$L$-函数", tag6: "动机上同调", tag7: "代数圈",
+        formula_cap: "▲ 动机理论的一些猜想。",
+
+        h_news: "近期动态",
+      
+
+        h_pubs: "论文与预印本",
+        venue1: "SIAM Journal on Numerical Analysis, 2026.（示例条目，请替换为真实论文）",
+        venue2: "Journal of Computational and Applied Mathematics, 2025.（示例）",
+        venue3: "arXiv preprint arXiv:XXXX.XXXXX, 2025.（示例）",
+
+        h_edu: "教育背景",
+        edu1_when: "2026 — 至今",
+        edu1_degree: "理学博士生 · 数学",
+      
+
+        h_teach: "教学与学术服务",
+                cv_btn: "下载完整简历 / CV (PDF)",
+
+        h_contact: "联系方式",
+        contact_p1: '欢迎通过邮件 <a href="mailto:yunhaomail@qq.com">yunhaomail@qq.com</a> 与我联系，也可以用 <a href="mailto:sunyunhao_mail@tongji.edu.cn">sunyunhao_mail@tongji.edu.cn</a> 找到我。',
+        contact_p2: "地址：上海市杨浦区四平路1239号。",
+
+        footer_name: "孙运毫",
+        footer_note: "最后更新于 2026 年 12 月 · 由 GitHub Pages 托管"
+      },
+
+      en: {
+        doc_title: "Yunhao Sun · Mathematics Homepage",
+        doc_desc: "Yunhao Sun.",
+        nav_brand: "Yunhao Sun",
+        nav_about: "About", nav_news: "News", nav_pubs: "Publications",
+        nav_edu: "Education", nav_teach: "Teaching", nav_contact: "Contact",
+
+        side_name: "Yunhao Sun",
+        side_title: "Ph.D. Candidate",
+        side_affil: "School of Mathematical Sciences, Tongji University",
+        link_email: "Email",
+        link_cv: "Curriculum Vitae (PDF)",
+
+        h_about: "About Me",
+        about_p1: "Hi! I'm <strong>Yunhao Sun</strong>, a Ph.D. candidate at the School of Mathematical Sciences, Tongji University. My research focuses on <strong>theory of motives</strong>, <strong>motivic homotopy theory</strong>, <strong>algebraic $K$-theory</strong>, <strong>algebraic geometry</strong> and related fields, such as $L$-functions.",
+        about_p2: "My current work centers on the category $DM(k)$ constructed by Voevodsky, investigating whether it satisfies the required properties. In addition, efforts are directed toward applying motivic homotopy theory to classical algebraic geometry.",
+        research_h: "Research Interests",
+        tag1: "Motives", tag2: "Algebraic $K$-theory", tag3: "Motivic Homotopy",
+        tag4: "Motivic Galois Group", tag5: "$L$-functions", tag6: "Motivic Cohomology", tag7: "Algebraic Cycles",
+        formula_cap: "▲ Some conjectures in motives.",
+
+        h_news: "News",
+        news1: "Our paper “An adaptive finite element method for …” was accepted by <em>SIAM Journal on Numerical Analysis</em>. (sample)",
+        news2: "Gave a contributed talk at the National Conference on Computational Mathematics. (sample)",
+        news3: "Started serving as a teaching assistant for the undergraduate course Numerical Analysis. (sample)",
+
+        h_pubs: "Publications & Preprints",
+        venue1: "SIAM Journal on Numerical Analysis, 2026. (Sample entry — please replace with a real publication.)",
+        venue2: "Journal of Computational and Applied Mathematics, 2025. (Sample)",
+        venue3: "arXiv preprint arXiv:XXXX.XXXXX, 2025. (Sample)",
+
+        h_edu: "Education",
+        edu1_when: "2026 — Present",
+        edu1_degree: "Ph.D. Candidate in Mathematics",
+        edu1_school: "School of Mathematical Sciences, Tongji University",
+        edu2_when: "2021 — 2024",
+        edu2_degree: "M.Sc. in Computational Mathematics",
+        edu2_school: "School of Mathematical Sciences, XX University ｜ Thesis: “……” (sample)",
+        edu3_when: "2017 — 2021",
+        edu3_degree: "B.Sc. in Mathematics and Applied Mathematics",
+        edu3_school: "School of Mathematics, XX University",
+
+        h_teach: "Teaching & Service",
+        teach_h: "Teaching",
+        teach1: "Teaching Assistant, Numerical Analysis, Spring 2026",
+        teach2: "TA for exercise sessions, Advanced Mathematics, Fall 2025",
+        teach3: "Co-supervised undergraduate thesis projects, 2025",
+        service_h: "Professional Service",
+        service1: "Reviewer for journals including <em>J. Comput. Appl. Math.</em> (sample)",
+        service2: "Conference volunteer / session liaison",
+        service3: "Co-organizer of the computational mathematics seminar",
+        cv_btn: "Download Full CV (PDF)",
+
+        h_contact: "Contact",
+        contact_p1: 'Feel free to reach me at <a href="mailto:yunhaomail@qq.com">yunhaomail@qq.com</a>, or find me via <a href="mailto:sunyunhao_mail@tongji.edu.cn">sunyunhao_mail@tongji.edu.cn</a>',
+        contact_p2: "Address: No.1239 Siping Road, Shanghai, P.R. China.",
+
+        footer_name: "Yunhao Sun",
+        footer_note: "Last updated December 2026 · Hosted on GitHub Pages"
+      }
+    };
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.zh;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.title = dict.doc_title;
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", dict.doc_desc);
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (key in dict) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (key in dict) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll(".lang-switch button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+    }
+
+    (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      const browser = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+      applyLang(saved === "zh" || saved === "en" ? saved : browser);
+
+      document.querySelectorAll(".lang-switch button").forEach(btn => {
+        btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+      });
+    })();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const toggle = document.getElementById("navToggle");
+    const menu = document.getElementById("navMenu");
+    toggle.addEventListener("click", () => menu.classList.toggle("open"));
+    menu.querySelectorAll("a").forEach(a =>
+      a.addEventListener("click", () => menu.classList.remove("open"))
+    );
+  </script>
+</body>
+</html>
