@@ -354,10 +354,12 @@ with the dual classical Chow-motive embedding.
   </div>
 
   <footer>
-    © <span id="year"></span>
-    <span data-i18n="footer_name">孙运毫</span> ·
-    <span data-i18n="footer_note">最后更新于 2026 年 12 月 · 由 GitHub Pages 托管</span>
-  </footer>
+  © <span id="year"></span>
+  <span data-i18n="footer_name">张三</span> ·
+  <span data-i18n="footer_updated_prefix">最后更新于</span>
+  <span id="lastUpdated">—</span> ·
+  <span data-i18n="footer_hosted">由 GitHub Pages 托管</span>
+</footer>
 
   <!-- ========== 双语文案字典：修改内容时改这里即可 ========== -->
   <script>
@@ -489,6 +491,18 @@ with the dual classical Chow-motive embedding.
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
       try { localStorage.setItem("lang", lang); } catch (e) {}
+      const updatedEl = document.getElementById("lastUpdated");
+if (updatedEl) {
+  const d = new Date(document.lastModified);   // 网页文件的最后修改时间
+  if (!isNaN(d.getTime())) {
+    updatedEl.textContent = lang === "zh"
+      ? `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`
+      : d.toLocaleDateString("en-US", {
+          year: "numeric", month: "long", day: "numeric"
+        });
+  }
+}
+
     }
 
     (function initLang() {
